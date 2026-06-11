@@ -31,7 +31,7 @@ export function HeroSection() {
       <div className="absolute left-1/2 top-0 bottom-0 w-px bg-foreground/20 pointer-events-none" />
 
       {/* LEFT SIDE - Ring and Heading */}
-      <div className="relative z-10 w-1/2 flex flex-col items-start justify-between px-6 lg:px-12 py-20">
+      <div className="relative z-10 w-1/2 flex flex-col items-start justify-between px-8 lg:px-16 py-16">
         {/* Top left labels */}
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-mono text-foreground/50 tracking-widest">CREATIVITY</span>
@@ -39,21 +39,21 @@ export function HeroSection() {
         </div>
 
         {/* Center section with ring and heading */}
-        <div className="flex-1 flex flex-col items-start justify-center gap-8 w-full">
+        <div className="flex-1 flex flex-col items-start justify-center gap-1 w-full">
           {/* Animated Ring */}
           <div
             className={`transition-all duration-1000 ${
               isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           >
-            <div className="w-56 h-56">
+            <div className="w-64 h-64">
               <AnimatedRing />
             </div>
           </div>
 
           {/* Meet Optikka Heading */}
           <h1
-            className={`text-6xl lg:text-7xl font-display leading-none tracking-tight text-foreground transition-all duration-1000 delay-200 ${
+            className={`text-5xl lg:text-5xl font-display leading-none tracking-tight text-foreground mt-4 transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -63,7 +63,7 @@ export function HeroSection() {
       </div>
 
       {/* RIGHT SIDE - Description Text */}
-      <div className="relative z-10 w-1/2 flex flex-col items-end justify-between px-6 lg:px-12 py-20">
+      <div className="relative z-10 w-1/2 flex flex-col items-end justify-between px-8 lg:px-16 py-16">
         {/* Top right label */}
         <div className="text-right">
           <span className="text-[10px] font-mono text-foreground/50 tracking-widest">SCROLL DOWN</span>
@@ -75,7 +75,7 @@ export function HeroSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <p className="text-base lg:text-lg text-foreground/70 leading-relaxed max-w-sm font-light">
+          <p className="text-base lg:text-base text-foreground/70 leading-relaxed max-w-md font-light">
             Optikka redefines design workflows, empowering you to scale creative, protect what matters, and launch faster—unlocking your{" "}
             <span className="text-orange-500 font-semibold">revenue potential</span>.
           </p>
