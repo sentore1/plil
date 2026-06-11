@@ -39,21 +39,21 @@ export function HeroSection() {
         </div>
 
         {/* Center section with ring and heading */}
-        <div className="flex-1 flex flex-col items-start justify-center gap-1 w-full">
+        <div className="flex-1 flex flex-col items-start justify-center gap-6 w-full">
           {/* Animated Ring */}
           <div
             className={`transition-all duration-1000 ${
               isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           >
-            <div className="w-64 h-64">
+            <div className="w-80 h-80">
               <AnimatedRing />
             </div>
           </div>
 
           {/* Meet Optikka Heading */}
           <h1
-            className={`text-5xl lg:text-5xl font-display leading-none tracking-tight text-foreground mt-4 transition-all duration-1000 delay-200 ${
+            className={`text-6xl lg:text-6xl xl:text-7xl font-display leading-tight tracking-tight text-foreground transition-all duration-1000 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -71,11 +71,11 @@ export function HeroSection() {
 
         {/* Center text content */}
         <div
-          className={`flex-1 flex items-center transition-all duration-1000 delay-300 ${
+          className={`flex-1 flex items-start lg:items-center justify-center transition-all duration-1000 delay-300 pt-12 lg:pt-0 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <p className="text-base lg:text-base text-foreground/70 leading-relaxed max-w-md font-light">
+          <p className="text-sm lg:text-base text-foreground/65 leading-relaxed max-w-sm font-light">
             Optikka redefines design workflows, empowering you to scale creative, protect what matters, and launch faster—unlocking your{" "}
             <span className="text-orange-500 font-semibold">revenue potential</span>.
           </p>
