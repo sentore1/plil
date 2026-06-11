@@ -22,21 +22,21 @@ export function Navigation() {
   }, []);
 
   return (
-    <header className="fixed z-50 top-0 left-0 right-0 border-b border-foreground/10">
-      <nav className="bg-background/95 backdrop-blur-md">
-        <div className="flex items-center justify-between px-8 lg:px-16 h-16">
+    <header className="fixed z-50 top-0 left-0 right-0 border-b border-foreground/20">
+      <nav className="bg-background">
+        <div className="flex items-center justify-between px-6 lg:px-8 h-12 w-full">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <span className="font-display text-lg tracking-tight">OPTIKKA</span>
+          <a href="#" className="flex-shrink-0">
+            <span className="font-display text-sm tracking-tight">OPTIKKA</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-12 flex-1 justify-center">
+          {/* Desktop Navigation - spread across with flex-1 */}
+          <div className="hidden lg:flex items-center gap-1 flex-1 justify-between px-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-xs font-mono text-foreground/60 hover:text-foreground transition-colors duration-300 tracking-widest"
+                className="text-[10px] font-mono text-foreground/50 hover:text-foreground transition-colors duration-300 tracking-widest whitespace-nowrap"
               >
                 {link.name}
               </a>
@@ -50,9 +50,9 @@ export function Navigation() {
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             ) : (
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             )}
           </button>
         </div>
