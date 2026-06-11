@@ -11,7 +11,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden pt-24 pb-12">
+    <section className="relative min-h-screen flex flex-col overflow-hidden pt-20">
       {/* Subtle grid lines */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
         {[...Array(8)].map((_, i) => (
@@ -39,49 +39,47 @@ export function HeroSection() {
       </div>
 
       {/* Top labels */}
-      <div className="relative z-10 flex justify-between px-8 lg:px-16 text-xs font-mono text-foreground/50 mb-12">
+      <div className="relative z-10 flex justify-between px-8 lg:px-20 text-xs font-mono text-foreground/50 mb-8">
         <span>CREATIVITY</span>
-        <div></div>
         <span>SCROLL DOWN</span>
       </div>
 
-      <div className="relative z-10 flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-12 px-8 lg:px-16 max-w-[1400px] mx-auto w-full">
-        {/* Left side - Animated ring */}
-        <div
-          className={`flex-1 flex items-center justify-center lg:justify-start transition-all duration-1000 ${
-            isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
-          }`}
-        >
-          <AnimatedRing />
-        </div>
-
-        {/* Center/Right - Content */}
-        <div className="flex-1 flex flex-col justify-center">
-          {/* Main headline */}
-          <h1
-            className={`text-6xl lg:text-7xl xl:text-8xl font-display leading-tight tracking-tight mb-8 transition-all duration-1000 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      {/* Main content - flex row layout */}
+      <div className="relative z-10 flex-1 flex flex-col lg:flex-row items-center justify-between gap-12 px-8 lg:px-20 pb-20">
+        {/* Left side - Animated ring with bottom label */}
+        <div className="lg:w-1/2 flex flex-col items-center lg:items-start justify-between h-full">
+          <div
+            className={`flex-1 flex items-center justify-center lg:justify-start transition-all duration-1000 ${
+              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
           >
-            <span className="block text-foreground">Meet Optikka</span>
+            <div className="w-full max-w-md">
+              <AnimatedRing />
+            </div>
+          </div>
+          
+          {/* Bottom label - POWERED BY CODE */}
+          <div className={`text-xs font-mono text-foreground/50 transition-all duration-1000 delay-300 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}>
+            <span>POWERED BY CODE</span>
+          </div>
+        </div>
+
+        {/* Right side - Content */}
+        <div className={`lg:w-1/2 flex flex-col justify-center transition-all duration-1000 delay-200 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}>
+          {/* Main headline - much larger */}
+          <h1 className="text-7xl lg:text-8xl xl:text-9xl font-display leading-none tracking-tight text-foreground mb-8 lg:mb-12">
+            Meet Optikka
           </h1>
 
           {/* Tagline */}
-          <p
-            className={`text-lg lg:text-xl text-foreground/70 leading-relaxed max-w-2xl transition-all duration-1000 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
+          <p className="text-base lg:text-lg xl:text-xl text-foreground/65 leading-relaxed max-w-lg font-light">
             Optikka redefines design workflows, empowering you to scale creative, protect what matters, and launch faster—unlocking your{" "}
             <span className="text-orange-500 font-semibold">revenue potential</span>.
           </p>
-        </div>
-      </div>
-
-      {/* Bottom label - POWERED BY CODE */}
-      <div className="relative z-10 flex justify-start px-8 lg:px-16 text-xs font-mono text-foreground/50 mt-8">
-        <div className="flex flex-col gap-1">
-          <span>POWERED BY CODE</span>
         </div>
       </div>
     </section>

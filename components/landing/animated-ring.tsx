@@ -1,81 +1,112 @@
 "use client";
 
 export function AnimatedRing() {
+  const centerX = 250;
+  const centerY = 250;
+  const radius = 200;
+  const lineCount = 80;
+  const innerRadius = 160;
+
+  // Generate radiating lines
+  const lines = Array.from({ length: lineCount }, (_, i) => {
+    const angle = (i / lineCount) * Math.PI * 2;
+    const x1 = centerX + innerRadius * Math.cos(angle);
+    const y1 = centerY + innerRadius * Math.sin(angle);
+    const x2 = centerX + radius * Math.cos(angle);
+    const y2 = centerY + radius * Math.sin(angle);
+
+    // Orange section spans from roughly 45 to 90 degrees (quarter section)
+    const isOrange = i >= 10 && i <= 28;
+
+    return (
+      <line
+        key={`line-${i}`}
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        stroke={isOrange ? "#f97316" : "#999999"}
+        strokeWidth="1.5"
+        opacity={isOrange ? 1 : 0.5}
+      />
+    );
+  });
+
   return (
-    <div className="relative w-64 h-64 flex items-center justify-center">
+    <div className="relative w-full h-full flex items-center justify-center">
       <svg
-        viewBox="0 0 200 200"
-        className="w-full h-full"
-        style={{
-          filter: "drop-shadow(0 0 30px rgba(0, 0, 0, 0.05))",
-        }}
+        width="500"
+        height="500"
+        viewBox="0 0 500 500"
+        className="w-full max-w-lg h-auto"
+        xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <style>{`
-            @keyframes spin {
-              0% { transform: rotate(0deg); }
-              100% { transform: rotate(360deg); }
+            @keyframes spin-ring {
+              from {
+                transform: rotate(0deg);
+              }
+              to {
+                transform: rotate(360deg);
+              }
             }
-            
-            .ring {
-              animation: spin 20s linear infinite;
-              transform-origin: 100px 100px;
+
+            @keyframes spin-reverse {
+              from {
+                transform: rotate(360deg);
+              }
+              to {
+                transform: rotate(0deg);
+              }
             }
-            
-            .ring-reverse {
-              animation: spin 25s linear infinite reverse;
-              transform-origin: 100px 100px;
+
+            .rotating-lines {
+              animation: spin-ring 25s linear infinite;
+              transform-origin: 250px 250px;
+            }
+
+            .rotating-reverse {
+              animation: spin-reverse 35s linear infinite;
+              transform-origin: 250px 250px;
             }
           `}</style>
         </defs>
 
-        {/* Outer ring - gray with lines */}
-        <g className="ring">
+        {/* Rotating radiating lines */}
+        <g className="rotating-lines">{lines}</g>
+
+        {/* Inner circle guide - rotating opposite direction */}
+        <g className="rotating-reverse">
           <circle
-            cx="100"
-            cy="100"
-            r="85"
+            cx={centerX}
+            cy={centerY}
+            r={innerRadius}
             fill="none"
-            stroke="url(#grayGradient)"
-            strokeWidth="20"
-            strokeLinecap="round"
-            strokeDasharray="8,4"
-            opacity="0.6"
+            stroke="#999999"
+            strokeWidth="1"
+            opacity="0.3"
+            strokeDasharray="4 2"
           />
         </g>
 
-        {/* Inner orange accent ring */}
-        <g className="ring-reverse">
-          <circle
-            cx="100"
-            cy="100"
-            r="85"
-            fill="none"
-            stroke="url(#orangeGradient)"
-            strokeWidth="20"
-            strokeLinecap="round"
-            strokeDasharray="50,280"
-            opacity="0.9"
-          />
-        </g>
+        {/* Center white circle */}
+        <circle cx={centerX} cy={centerY} r="35" fill="white" />
 
-        {/* Gradients */}
-        <defs>
-          <linearGradient id="grayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#888888" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#aaaaaa" stopOpacity="0.2" />
-          </linearGradient>
-          <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff6b35" stopOpacity="1" />
-            <stop offset="100%" stopColor="#ff8a50" stopOpacity="0.8" />
-          </linearGradient>
-        </defs>
+        {/* Center text O */}
+        <text
+          x={centerX}
+          y={centerY}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fontSize="52"
+          fontWeight="bold"
+          fill="#3f3f3f"
+          fontFamily="system-ui, -apple-system, sans-serif"
+        >
+          O
+        </text>
       </svg>
-
-      {/* Center O letter */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-8xl font-display text-foreground opacity-30">O</span>
-      </div>
     </div>
   );
 }
