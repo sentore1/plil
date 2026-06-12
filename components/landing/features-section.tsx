@@ -80,6 +80,17 @@ function DeployVisual() {
   );
 }
 
+// Pre-computed node positions to avoid floating-point SSR/client mismatch
+// angle = i * 60 degrees, radius = 50, center = (100, 80)
+const AI_NODES = [
+  { x2: 150,    y2: 80    }, // 0°
+  { x2: 125,    y2: 123   }, // 60°
+  { x2: 75,     y2: 123   }, // 120°
+  { x2: 50,     y2: 80    }, // 180°
+  { x2: 75,     y2: 37    }, // 240°
+  { x2: 125,    y2: 37    }, // 300°
+];
+
 function AIVisual() {
   return (
     <svg viewBox="0 0 200 160" className="w-full h-full">
@@ -89,50 +100,46 @@ function AIVisual() {
       </circle>
       
       {/* Orbiting nodes */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const angle = (i * 60) * (Math.PI / 180);
-        const radius = 50;
-        return (
-          <g key={i}>
-            {/* Connection line */}
-            <line
-              x1="100"
-              y1="80"
-              x2={100 + Math.cos(angle) * radius}
-              y2={80 + Math.sin(angle) * radius}
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.3"
-            >
-              <animate
-                attributeName="opacity"
-                values="0.3;0.8;0.3"
-                dur="2s"
-                begin={`${i * 0.3}s`}
-                repeatCount="indefinite"
-              />
-            </line>
-            
-            {/* Outer node */}
-            <circle
-              cx={100 + Math.cos(angle) * radius}
-              cy={80 + Math.sin(angle) * radius}
-              r="6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <animate
-                attributeName="r"
-                values="6;8;6"
-                dur="2s"
-                begin={`${i * 0.3}s`}
-                repeatCount="indefinite"
-              />
-            </circle>
-          </g>
-        );
-      })}
+      {AI_NODES.map((node, i) => (
+        <g key={i}>
+          {/* Connection line */}
+          <line
+            x1="100"
+            y1="80"
+            x2={node.x2}
+            y2={node.y2}
+            stroke="currentColor"
+            strokeWidth="1"
+            opacity="0.3"
+          >
+            <animate
+              attributeName="opacity"
+              values="0.3;0.8;0.3"
+              dur="2s"
+              begin={`${i * 0.3}s`}
+              repeatCount="indefinite"
+            />
+          </line>
+          
+          {/* Outer node */}
+          <circle
+            cx={node.x2}
+            cy={node.y2}
+            r="6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <animate
+              attributeName="r"
+              values="6;8;6"
+              dur="2s"
+              begin={`${i * 0.3}s`}
+              repeatCount="indefinite"
+            />
+          </circle>
+        </g>
+      ))}
       
       {/* Pulse rings */}
       <circle cx="100" cy="80" r="30" fill="none" stroke="currentColor" strokeWidth="1" opacity="0">
@@ -318,7 +325,7 @@ export function FeaturesSection() {
       ref={sectionRef}
       className="relative py-24 lg:py-32"
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="w-full px-3 lg:px-4">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">

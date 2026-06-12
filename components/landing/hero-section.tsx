@@ -7,81 +7,122 @@ export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setIsVisible(true);
+    const t = setTimeout(() => setIsVisible(true), 80);
+    return () => clearTimeout(t);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex overflow-hidden pt-12">
-      {/* Subtle grid lines */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-15">
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={`h-${i}`}
-            className="absolute h-px bg-foreground/10"
-            style={{
-              top: `${8.33 * (i + 1)}%`,
-              left: 0,
-              right: 0,
-            }}
-          />
-        ))}
-      </div>
+    <section
+      className="relative overflow-hidden bg-background"
+      style={{ height: "100dvh", minHeight: "600px" }}
+    >
+      {/* Nav offset spacer — keeps content below nav */}
+      <div style={{ height: "48px" }} />
 
-      {/* Vertical center dividing line */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-foreground/20 pointer-events-none" />
+      {/* Vertical center divider — runs full height */}
+      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-foreground/15 pointer-events-none z-10" />
 
-      {/* LEFT SIDE - Ring and Heading */}
-      <div className="relative z-10 w-1/2 flex flex-col items-start justify-between px-8 lg:px-16 py-16">
-        {/* Top left labels */}
-        <div className="flex flex-col gap-1">
-          <span className="text-[10px] font-mono text-foreground/50 tracking-widest">CREATIVITY</span>
-          <span className="text-[10px] font-mono text-foreground/50 tracking-widest">POWERED BY CODE</span>
+      {/* ══════════════════════════════
+          LEFT HALF
+      ══════════════════════════════ */}
+      <div
+        className="absolute bottom-0 left-0 overflow-hidden"
+        style={{ top: "48px", width: "50%" }}
+      >
+        {/* CREATIVITY / POWERED BY CODE
+            Aligned with logo position in nav (pl-3 = 12px) */}
+        <div
+          className={`absolute flex flex-col gap-[2px] transition-opacity duration-700 pl-3 ${
+            isVisible ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ 
+            left: "0",
+            top: "19%" 
+          }}
+        >
+          <span className="text-[8.5px] font-mono tracking-[0.16em] text-foreground/35 uppercase leading-[1.2]">
+            CREATIVITY
+          </span>
+          <span className="text-[8.5px] font-mono tracking-[0.16em] text-foreground/35 uppercase leading-[1.2]">
+            POWERED BY CODE
+          </span>
         </div>
 
-        {/* Center section with ring and heading */}
-        <div className="flex-1 flex flex-col items-start justify-center gap-6 w-full">
-          {/* Animated Ring */}
-          <div
-            className={`transition-all duration-1000 ${
-              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
-            }`}
-          >
-            <div className="w-80 h-80">
-              <AnimatedRing />
-            </div>
-          </div>
+        {/* Animated Ring
+            Positioned to the right side of left panel, slightly above center */}
+        <div
+          className={`absolute transition-all duration-1000 delay-100 ${
+            isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
+          }`}
+          style={{
+            /* ring positioned to right side, moved down a bit */
+            top: "66%",
+            left: "48%",
+            transform: isVisible
+              ? "translate(-50%, -50%)"
+              : "translate(-50%, -45%) scale(0.95)",
+            width: "min(45%, 280px)",
+            aspectRatio: "1",
+          }}
+        >
+          <AnimatedRing />
+        </div>
 
-          {/* Meet Optikka Heading */}
+        {/* Introduce Of5  heading
+            Aligned with logo position in nav (pl-3 = 12px) */}
+        <div
+          className={`absolute pl-3 transition-all duration-1000 delay-300 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+          style={{ 
+            left: "0",
+            bottom: "clamp(32px, 4vh, 40px)"
+          }}
+        >
           <h1
-            className={`text-6xl lg:text-6xl xl:text-7xl font-display leading-tight tracking-tight text-foreground transition-all duration-1000 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
+            className="font-display text-foreground leading-[0.88] tracking-[-0.01em]"
+            style={{ fontSize: "clamp(2.5rem, 6.5vw, 4.5rem)" }}
           >
-            Meet<br />Optikka
+            Introduce Of5 
           </h1>
         </div>
       </div>
 
-      {/* RIGHT SIDE - Description Text */}
-      <div className="relative z-10 w-1/2 flex flex-col items-end justify-between px-8 lg:px-16 py-16">
-        {/* Top right label */}
-        <div className="text-right">
-          <span className="text-[10px] font-mono text-foreground/50 tracking-widest">SCROLL DOWN</span>
+      {/* ══════════════════════════════
+          RIGHT HALF
+      ══════════════════════════════ */}
+      <div
+        className="absolute bottom-0 right-0 flex flex-col"
+        style={{ top: "48px", width: "50%" }}
+      >
+        {/* SCROLL DOWN
+            Same vertical position as CREATIVITY (~28% from top),
+            right-aligned with padding matching the nav right padding */}
+        <div
+          className={`absolute right-8 lg:right-14 transition-opacity duration-700 ${
+            isVisible ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ top: "22%" }}
+        >
+          <span className="text-[9px] font-mono tracking-[0.18em] text-foreground/40 uppercase">
+            SCROLL DOWN
+          </span>
         </div>
 
-        {/* Center text content */}
+        {/* Description paragraph
+            Moved to bottom right to match design reference */}
         <div
-          className={`flex-1 flex items-start lg:items-center justify-center transition-all duration-1000 delay-300 pt-12 lg:pt-0 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`absolute transition-all duration-1000 delay-400 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
+          style={{ bottom: "clamp(32px, 4vh, 40px)", left: "24%", right: "4%" }}
         >
-          <p className="text-sm lg:text-base text-foreground/65 leading-relaxed max-w-sm font-light">
-            Optikka redefines design workflows, empowering you to scale creative, protect what matters, and launch faster—unlocking your{" "}
-            <span className="text-orange-500 font-semibold">revenue potential</span>.
+          <p className="text-[20px] lg:text-[22px] text-foreground/60 leading-[1.35] font-medium">
+            aplil redefines design workflows, empowering you to scale creative, protect
+            what matters, and launch faster—unlocking your{" "}
+            <span className="text-orange-500 font-normal">revenue potential.</span>
           </p>
         </div>
-
-        <div></div>
       </div>
     </section>
   );

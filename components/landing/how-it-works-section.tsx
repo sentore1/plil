@@ -7,9 +7,9 @@ const steps = [
     number: "I",
     title: "Connect your tools",
     description: "Integrate with your existing stack in minutes. We support 200+ data sources out of the box.",
-    code: `import { optimus } from '@optimus/core'
+    code: `import { aplil } from '@aplil/core'
 
-optimus.connect({
+aplil.connect({
   source: 'your-database',
   sync: true
 })`,
@@ -18,7 +18,7 @@ optimus.connect({
     number: "II",
     title: "Build your workflow",
     description: "Design powerful automations with our visual builder or write code directly.",
-    code: `optimus.workflow('process', {
+    code: `aplil.workflow('process', {
   trigger: 'event',
   actions: [
     'validate',
@@ -31,7 +31,7 @@ optimus.connect({
     number: "III",
     title: "Ship to production",
     description: "Deploy globally with zero configuration. Your app goes live in under 30 seconds.",
-    code: `optimus.deploy({
+    code: `aplil.deploy({
   target: 'production',
   regions: 'auto'
 })
@@ -83,7 +83,7 @@ export function HowItWorksSection() {
         }} />
       </div>
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="relative z-10 w-full px-3 lg:px-4">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">

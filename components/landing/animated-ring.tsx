@@ -1,112 +1,129 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 export function AnimatedRing() {
-  const centerX = 250;
-  const centerY = 250;
-  const radius = 200;
-  const lineCount = 80;
-  const innerRadius = 160;
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const frameRef = useRef<number>(0);
+  const ringAngleRef = useRef<number>(0);
+  const colorAngleRef = useRef<number>(0);
 
-  // Generate radiating lines
-  const lines = Array.from({ length: lineCount }, (_, i) => {
-    const angle = (i / lineCount) * Math.PI * 2;
-    const x1 = centerX + innerRadius * Math.cos(angle);
-    const y1 = centerY + innerRadius * Math.sin(angle);
-    const x2 = centerX + radius * Math.cos(angle);
-    const y2 = centerY + radius * Math.sin(angle);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    // Orange section spans from roughly 45 to 90 degrees (quarter section)
-    const isOrange = i >= 10 && i <= 28;
+    const SIZE = 600;
+    canvas.width = SIZE;
+    canvas.height = SIZE;
 
-    return (
-      <line
-        key={`line-${i}`}
-        x1={x1}
-        y1={y1}
-        x2={x2}
-        y2={y2}
-        stroke={isOrange ? "#f97316" : "#999999"}
-        strokeWidth="1.5"
-        opacity={isOrange ? 1 : 0.5}
-      />
-    );
-  });
+    const cx = SIZE / 2;
+    const cy = SIZE / 2;
+    const majorR = 160;
+    const minorR = 100;
+    const RINGS = 200;
+
+    const smooth = (x: number) => x * x * (3 - 2 * x);
+    const darkR = 30, darkG = 28, darkB = 25;
+    const orR = 245, orG = 90, orB = 20;
+
+    function getColor(phi: number, colorT: number) {
+      const colorPhase = ((phi - colorT) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const t = colorPhase / (Math.PI * 2);
+      let r, g, b, a;
+      if (t < 0.4) {
+        r = darkR; g = darkG; b = darkB; a = 0.75;
+      } else if (t < 0.58) {
+        const f = smooth((t - 0.4) / 0.18);
+        r = Math.round(darkR + f * (orR - darkR));
+        g = Math.round(darkG + f * (orG - darkG));
+        b = Math.round(darkB + f * (orB - darkB));
+        a = 0.75 + f * 0.2;
+      } else if (t < 0.72) {
+        r = orR; g = orG; b = orB; a = 0.95;
+      } else {
+        const f = smooth(1 - (t - 0.72) / 0.28);
+        r = Math.round(darkR + f * (orR - darkR));
+        g = Math.round(darkG + f * (orG - darkG));
+        b = Math.round(darkB + f * (orB - darkB));
+        a = 0.75 + f * 0.2;
+      }
+      return { r, g, b, a };
+    }
+
+    function draw(ringT: number, colorT: number) {
+      ctx!.clearRect(0, 0, SIZE, SIZE);
+
+      // Correct torus rendering without seams.
+      // We draw each stripe twice: once clipped to the "back" region of the canvas,
+      // once clipped to the "front" region, with back pass first.
+      //
+      // For this top-down torus, the dividing line between back and front is the
+      // horizontal line through the center (cy). Points with screen-Y < cy are the
+      // back of the torus (drawn first); points with screen-Y > cy are the front.
+      // We use canvas clipping to enforce this per-pass.
+
+      const phiList: number[] = [];
+      for (let i = 0; i < RINGS; i++) {
+        phiList.push((i / RINGS) * Math.PI * 2 + ringT);
+      }
+
+      const drawStripes = () => {
+        for (const phi of phiList) {
+          const ox = cx + majorR * Math.cos(phi);
+          const oy = cy + majorR * Math.sin(phi);
+          const tilt = phi + Math.PI / 2;
+          const { r, g, b, a } = getColor(phi, colorT);
+
+          ctx!.save();
+          ctx!.translate(ox, oy);
+          ctx!.rotate(tilt);
+          ctx!.beginPath();
+          ctx!.ellipse(0, 0, minorR, minorR * 0.32, 0, 0, Math.PI * 2);
+          ctx!.strokeStyle = `rgba(${r},${g},${b},${a})`;
+          ctx!.lineWidth = 2.5;
+          ctx!.stroke();
+          ctx!.restore();
+        }
+      };
+
+      // Pass 1: clip to top half of canvas (back of torus)
+      ctx!.save();
+      ctx!.beginPath();
+      ctx!.rect(0, 0, SIZE, cy);
+      ctx!.clip();
+      drawStripes();
+      ctx!.restore();
+
+      // Pass 2: clip to bottom half of canvas (front of torus, paints over back)
+      ctx!.save();
+      ctx!.beginPath();
+      ctx!.rect(0, cy, SIZE, SIZE - cy);
+      ctx!.clip();
+      drawStripes();
+      ctx!.restore();
+    }
+
+    function loop() {
+      ringAngleRef.current  -= 0.001;
+      colorAngleRef.current -= 0.018;
+      draw(ringAngleRef.current, colorAngleRef.current);
+      frameRef.current = requestAnimationFrame(loop);
+    }
+
+    loop();
+    return () => cancelAnimationFrame(frameRef.current);
+  }, []);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      <svg
-        width="500"
-        height="500"
-        viewBox="0 0 500 500"
-        className="w-full h-auto"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <style>{`
-            @keyframes spin-ring {
-              from {
-                transform: rotate(0deg);
-              }
-              to {
-                transform: rotate(360deg);
-              }
-            }
-
-            @keyframes spin-reverse {
-              from {
-                transform: rotate(360deg);
-              }
-              to {
-                transform: rotate(0deg);
-              }
-            }
-
-            .rotating-lines {
-              animation: spin-ring 25s linear infinite;
-              transform-origin: 250px 250px;
-            }
-
-            .rotating-reverse {
-              animation: spin-reverse 35s linear infinite;
-              transform-origin: 250px 250px;
-            }
-          `}</style>
-        </defs>
-
-        {/* Rotating radiating lines */}
-        <g className="rotating-lines">{lines}</g>
-
-        {/* Inner circle guide - rotating opposite direction */}
-        <g className="rotating-reverse">
-          <circle
-            cx={centerX}
-            cy={centerY}
-            r={innerRadius}
-            fill="none"
-            stroke="#999999"
-            strokeWidth="1"
-            opacity="0.3"
-            strokeDasharray="4 2"
-          />
-        </g>
-
-        {/* Center white circle */}
-        <circle cx={centerX} cy={centerY} r="35" fill="white" />
-
-        {/* Center text O */}
-        <text
-          x={centerX}
-          y={centerY}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fontSize="52"
-          fontWeight="bold"
-          fill="#3f3f3f"
-          fontFamily="system-ui, -apple-system, sans-serif"
-        >
-          O
-        </text>
-      </svg>
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full"
+        style={{ imageRendering: "auto" }}
+        aria-hidden="true"
+      />
     </div>
   );
 }

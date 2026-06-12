@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const testimonials = [
   {
-    quote: "Optimus transformed our deployment pipeline. What used to take hours now happens in seconds.",
+    quote: "aplil transformed our deployment pipeline. What used to take hours now happens in seconds.",
     author: "Sarah Chen",
     role: "CTO",
     company: "Meridian Labs",
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
 
   return (
     <section className="relative py-32 lg:py-40 border-t border-foreground/10 lg:pb-14">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="w-full px-3 lg:px-4">
         {/* Section Label */}
         <div className="flex items-center gap-4 mb-16">
           <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
