@@ -13,8 +13,8 @@ export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed z-50 top-0 left-0 right-0 border-b border-foreground/15">
-      <nav className="bg-background h-12">
+    <header className="fixed z-50 top-0 left-0 right-0">
+      <nav className="bg-background h-9">
 
         {/* ── Desktop ──
             4-column grid matching the reference proportions:
@@ -31,27 +31,20 @@ export function Navigation() {
           style={{ gridTemplateColumns: "1fr 2.3fr 1.7fr 1.7fr" }}
         >
           {/* Col 1 — Logo */}
-          <div className="flex items-center pl-3 pr-5 border-r border-foreground/15 h-full">
-            <a href="#" className="flex items-center gap-1.5">
-              <span className="text-[11px] font-mono font-semibold tracking-[0.08em] text-foreground">
+          <div className="flex items-center pl-4 pr-5 h-full">
+            <a href="#" className="flex items-center gap-1.5 -mt-1">
+              {/* "o" thin circle icon before the logo */}
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="opacity-80 flex-shrink-0">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.8"/>
+              </svg>
+              <span className="text-[14px] font-semibold tracking-[0.08em] text-foreground" style={{ fontFamily: 'var(--font-comfortaa)' }}>
                 aplil
               </span>
-              {/* Circular icon matching reference — small, subtle */}
-              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="opacity-50 flex-shrink-0">
-                <circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" strokeWidth="0.8"/>
-                <path
-                  d="M3.5 5.5h4M6 4.5L7 5.5 6 6.5"
-                  stroke="currentColor"
-                  strokeWidth="0.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
             </a>
           </div>
 
           {/* Col 2 — ABILITIES */}
-          <div className="flex items-center px-8 border-r border-foreground/15 h-full">
+          <div className="flex items-center px-8 h-full">
             <a
               href="#abilities"
               className="text-[9px] font-mono tracking-[0.18em] text-foreground/35 hover:text-foreground/70 transition-colors duration-300"
@@ -61,7 +54,7 @@ export function Navigation() {
           </div>
 
           {/* Col 3 — HOW IT WORKS */}
-          <div className="flex items-center px-8 border-r border-foreground/15 h-full">
+          <div className="flex items-center px-8 h-full">
             <a
               href="#how-it-works"
               className="text-[9px] font-mono tracking-[0.18em] text-foreground/35 hover:text-foreground/70 transition-colors duration-300"
@@ -84,7 +77,11 @@ export function Navigation() {
         {/* ── Mobile ── */}
         <div className="flex lg:hidden items-center justify-between px-6 h-full">
           <a href="#" className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-semibold tracking-[0.2em] text-foreground">
+            {/* "o" thin circle icon before the logo */}
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="opacity-80 flex-shrink-0">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.8"/>
+            </svg>
+            <span className="text-[14px] font-semibold tracking-[0.2em] text-foreground" style={{ fontFamily: 'var(--font-comfortaa)' }}>
               aplil
             </span>
           </a>
@@ -103,7 +100,7 @@ export function Navigation() {
         className={`lg:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
           isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ top: 48 }}
+        style={{ top: 36 }}
       >
         <div className="flex flex-col px-8 pt-12 gap-8">
           {navLinks.map((link, i) => (

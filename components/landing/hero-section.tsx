@@ -17,22 +17,21 @@ export function HeroSection() {
       style={{ height: "100dvh", minHeight: "600px" }}
     >
       {/* Nav offset spacer — keeps content below nav */}
-      <div style={{ height: "48px" }} />
+      <div style={{ height: "36px" }} />
 
-      {/* Vertical center divider — runs full height */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-foreground/15 pointer-events-none z-10" />
+      {/* Vertical center divider removed */}
 
       {/* ══════════════════════════════
           LEFT HALF
       ══════════════════════════════ */}
       <div
         className="absolute bottom-0 left-0 overflow-hidden"
-        style={{ top: "48px", width: "50%" }}
+        style={{ top: "36px", width: "50%" }}
       >
         {/* CREATIVITY / POWERED BY CODE
             Aligned with logo position in nav (pl-3 = 12px) */}
         <div
-          className={`absolute flex flex-col gap-[2px] transition-opacity duration-700 pl-3 ${
+          className={`absolute flex flex-col gap-[2px] transition-opacity duration-700 pl-4 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}
           style={{ 
@@ -71,7 +70,7 @@ export function HeroSection() {
         {/* Introduce Of5  heading
             Aligned with logo position in nav (pl-3 = 12px) */}
         <div
-          className={`absolute pl-3 transition-all duration-1000 delay-300 ${
+          className={`absolute pl-4 transition-all duration-1000 delay-300 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
           style={{ 
@@ -93,7 +92,7 @@ export function HeroSection() {
       ══════════════════════════════ */}
       <div
         className="absolute bottom-0 right-0 flex flex-col"
-        style={{ top: "48px", width: "50%" }}
+        style={{ top: "36px", width: "50%" }}
       >
         {/* SCROLL DOWN
             Same vertical position as CREATIVITY (~28% from top),
@@ -118,9 +117,9 @@ export function HeroSection() {
           style={{ bottom: "clamp(32px, 4vh, 40px)", left: "24%", right: "4%" }}
         >
           <p className="text-[20px] lg:text-[22px] text-foreground/60 leading-[1.35] font-medium">
-            aplil redefines design workflows, empowering you to scale creative, protect
+            Aplil redefines design workflows, empowering you to scale creative, protect
             what matters, and launch faster—unlocking your{" "}
-            <span className="text-orange-500 font-normal">revenue potential.</span>
+            <span style={{ color: "#1a0a00" }} className="font-bold">revenue potential.</span>
           </p>
         </div>
       </div>

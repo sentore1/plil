@@ -25,29 +25,29 @@ export function AnimatedRing() {
     const RINGS = 200;
 
     const smooth = (x: number) => x * x * (3 - 2 * x);
-    const darkR = 30, darkG = 28, darkB = 25;
-    const orR = 245, orG = 90, orB = 20;
+    const darkR = 146, darkG = 135, darkB = 129;
+    const orR = 227, orG = 215, orB = 201;
 
     function getColor(phi: number, colorT: number) {
       const colorPhase = ((phi - colorT) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
       const t = colorPhase / (Math.PI * 2);
       let r, g, b, a;
       if (t < 0.4) {
-        r = darkR; g = darkG; b = darkB; a = 0.75;
+        r = darkR; g = darkG; b = darkB; a = 0.92;
       } else if (t < 0.58) {
         const f = smooth((t - 0.4) / 0.18);
         r = Math.round(darkR + f * (orR - darkR));
         g = Math.round(darkG + f * (orG - darkG));
         b = Math.round(darkB + f * (orB - darkB));
-        a = 0.75 + f * 0.2;
+        a = 0.92 + f * 0.08;
       } else if (t < 0.72) {
-        r = orR; g = orG; b = orB; a = 0.95;
+        r = orR; g = orG; b = orB; a = 1.0;
       } else {
         const f = smooth(1 - (t - 0.72) / 0.28);
         r = Math.round(darkR + f * (orR - darkR));
         g = Math.round(darkG + f * (orG - darkG));
         b = Math.round(darkB + f * (orB - darkB));
-        a = 0.75 + f * 0.2;
+        a = 0.92 + f * 0.08;
       }
       return { r, g, b, a };
     }
