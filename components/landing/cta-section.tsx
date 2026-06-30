@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { AnimatedTetrahedron } from "./animated-tetrahedron";
+import { AnimatedDualOrbit } from "./animated-dual-orbit";
 
 export function CtaSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -34,7 +34,7 @@ export function CtaSection() {
     <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
       <div className="w-full px-3 lg:px-4">
         <div
-          className={`relative border border-foreground transition-all duration-1000 ${
+          className={`relative transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
           onMouseMove={handleMouseMove}
@@ -47,7 +47,7 @@ export function CtaSection() {
             }}
           />
           
-          <div className="relative z-10 px-8 lg:px-16 py-16 lg:py-24">
+          <div className="relative z-10 py-16 lg:py-24">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               {/* Left content */}
               <div className="flex-1">
@@ -62,18 +62,18 @@ export function CtaSection() {
                   Start free, scale infinitely.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-start gap-4">
+                <div className="flex flex-col sm:flex-row items-start gap-3">
                   <Button
-                    size="lg"
-                    className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
+                    size="sm"
+                    className="bg-foreground hover:bg-foreground/90 text-background px-6 h-9 text-sm rounded-full group"
                   >
                     Start building free
-                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                   <Button
-                    size="lg"
+                    size="sm"
                     variant="outline"
-                    className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
+                    className="h-9 px-6 text-sm rounded-full border-foreground/20 hover:bg-foreground/5"
                   >
                     Talk to sales
                   </Button>
@@ -85,15 +85,13 @@ export function CtaSection() {
               </div>
 
               {/* Right animation */}
-              <div className="hidden lg:flex items-center justify-center w-[500px] h-[500px] -mr-16">
-                <AnimatedTetrahedron />
+              <div className="hidden lg:flex items-center justify-center w-[480px] h-[480px] shrink-0 -ml-64 mr-0">
+                <AnimatedDualOrbit />
               </div>
             </div>
           </div>
 
-          {/* Decorative corner */}
-          <div className="absolute top-0 right-0 w-32 h-32 border-b border-l border-foreground/10" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 border-t border-r border-foreground/10" />
+
         </div>
       </div>
     </section>

@@ -1,166 +1,148 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const testimonials = [
+const TESTIMONIALS = [
   {
-    quote: "aplil transformed our deployment pipeline. What used to take hours now happens in seconds.",
-    author: "Sarah Chen",
-    role: "CTO",
-    company: "Meridian Labs",
-    metric: "10x faster deployments",
+    num: "01",
+    quote:
+      "aplil has been an exceptional partner, bringing speed, quality, and technical excellence to every deployment. It's the first platform our team actually enjoys working with.",
+    author: "ANTON BONER",
+    role: "CO-FOUNDER OF SCREENLOOP",
   },
   {
-    quote: "The developer experience is unmatched. Our team's productivity has never been higher.",
-    author: "Marcus Webb",
-    role: "Engineering Lead",
-    company: "Flux Systems",
-    metric: "40% more features shipped",
+    num: "02",
+    quote:
+      "aplil led the development of our new infrastructure, updating all our pipelines and migrating from legacy systems. The team was fantastic at working through different stages of feedback, capturing all our requirements from engineering, product, and ops.",
+    author: "SHAY POWERDY",
+    role: "DIRECTOR OF MARKETING, LAYER",
   },
   {
-    quote: "Finally, infrastructure that scales with our ambition. Zero downtime since we switched.",
-    author: "Elena Rodriguez",
-    role: "VP Engineering",
-    company: "Beacon AI",
-    metric: "99.99% uptime",
+    num: "03",
+    quote:
+      "Beyond just delivering great developer tooling, they were true collaborators who took the time to understand our community and mission. The end result perfectly captures our spirit — technical yet approachable.",
+    author: "QINGYUN WU",
+    role: "FOUNDER OF AG2 (FORMERLY AUTOGEN)",
   },
   {
-    quote: "The integrations are seamless. We connected our entire stack in a single afternoon.",
-    author: "James Liu",
-    role: "Founder",
-    company: "Prism Analytics",
-    metric: "50+ integrations used",
+    num: "04",
+    quote:
+      "Switching to aplil cut our release cycle in half. The observability tools alone saved us weeks of debugging time. It's infrastructure that finally gets out of the way.",
+    author: "PRIYA NALLAN",
+    role: "VP ENGINEERING, DOCONOMY",
+  },
+  {
+    num: "05",
+    quote:
+      "The DX is unreal. Our engineers stopped complaining about deploys overnight. aplil just works, and when something needs attention, the tooling surfaces it immediately.",
+    author: "MARCO FERREIRA",
+    role: "CTO, BRAINBASE",
+  },
+  {
+    num: "06",
+    quote:
+      "We evaluated five platforms before choosing aplil. None of the others came close on reliability or support. Within a month we'd migrated our entire stack with zero incidents.",
+    author: "SARAH OKAFOR",
+    role: "HEAD OF PLATFORM, NPC LABS",
   },
 ];
 
+const LOGOS_ROW1 = ["Cisco", "Webex", "AG2", "Layer", "NPC Labs", "IO.NET"];
+const LOGOS_ROW2 = ["Instanto", "Doconomy", "Screenloop", "Framer", "Ozone", "Brainbase"];
+
+const PAGE_SIZE = 3;
+const TOTAL_PAGES = Math.ceil(TESTIMONIALS.length / PAGE_SIZE);
+
 export function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [page, setPage] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-        setIsAnimating(false);
-      }, 300);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  const prev = () => setPage((p) => Math.max(0, p - 1));
+  const next = () => setPage((p) => Math.min(TOTAL_PAGES - 1, p + 1));
 
-  const activeTestimonial = testimonials[activeIndex];
+  const visible = TESTIMONIALS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
   return (
-    <section className="relative py-32 lg:py-40 border-t border-foreground/10 lg:pb-14">
+    <section className="py-16 lg:py-24 border-t border-foreground/10">
       <div className="w-full px-3 lg:px-4">
-        {/* Section Label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            What people say
-          </span>
-          <div className="flex-1 h-px bg-foreground/10" />
-          <span className="font-mono text-xs text-muted-foreground">
-            {String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
-          </span>
+
+        {/* Header row */}
+        <div className="flex items-start justify-between mb-8">
+          <h2 className="font-display text-5xl lg:text-6xl tracking-tight">
+            Testimonials
+          </h2>
+          <div className="flex gap-2 mt-2">
+            <button
+              onClick={prev}
+              disabled={page === 0}
+              className="w-9 h-9 border border-foreground/20 flex items-center justify-center hover:bg-foreground/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={next}
+              disabled={page === TOTAL_PAGES - 1}
+              className="w-9 h-9 border border-foreground/20 flex items-center justify-center hover:bg-foreground/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              aria-label="Next"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Main Quote */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-          <div className="lg:col-span-8">
-            <blockquote
-              className={`transition-all duration-300 ${
-                isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
-              }`}
-            >
-              <p className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-foreground">
-                "{activeTestimonial.quote}"
-              </p>
-            </blockquote>
-
-            {/* Author */}
+        {/* Testimonial cards — 3 columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-foreground/10">
+          {visible.map((t) => (
             <div
-              className={`mt-12 flex items-center gap-6 transition-all duration-300 delay-100 ${
-                isAnimating ? "opacity-0" : "opacity-100"
-              }`}
+              key={t.num}
+              className="border-b border-r border-foreground/10 p-8 flex flex-col justify-between"
+              style={{ minHeight: "420px" }}
             >
-              <div className="w-16 h-16 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center">
-                <span className="font-display text-2xl text-foreground">
-                  {activeTestimonial.author.charAt(0)}
+              {/* Number */}
+              <div className="flex flex-col flex-1">
+                <span className="font-mono text-[10px] tracking-widest text-foreground/30 mb-10 block">
+                  {t.num}
                 </span>
+                {/* Quote — vertically centered in the space */}
+                <div className="flex-1 flex items-center">
+                  <p className="text-[13px] leading-relaxed text-foreground/70">
+                    {t.quote}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-lg font-medium text-foreground">{activeTestimonial.author}</p>
-                <p className="text-muted-foreground">
-                  {activeTestimonial.role}, {activeTestimonial.company}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Metric Highlight */}
-          <div className="lg:col-span-4 flex flex-col justify-center">
-            <div
-              className={`p-8 border border-foreground/10 transition-all duration-300 ${
-                isAnimating ? "opacity-0 scale-95" : "opacity-100 scale-100"
-              }`}
-            >
-              <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-4">
-                Key Result
-              </span>
-              <p className="font-display text-3xl md:text-4xl text-foreground">
-                {activeTestimonial.metric}
-              </p>
-            </div>
-
-            {/* Navigation Dots */}
-            <div className="flex gap-2 mt-8">
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setIsAnimating(true);
-                    setTimeout(() => {
-                      setActiveIndex(idx);
-                      setIsAnimating(false);
-                    }, 300);
-                  }}
-                  className={`h-2 transition-all duration-300 ${
-                    idx === activeIndex
-                      ? "w-8 bg-foreground"
-                      : "w-2 bg-foreground/20 hover:bg-foreground/40"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Company Logos Marquee Label */}
-        <div className="mt-24 pt-12 border-t border-foreground/10">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase mb-8 text-center">
-            Trusted by forward-thinking teams
-          </p>
-        </div>
-      </div>
-      
-      {/* Full-width marquee outside container */}
-      <div className="w-full">
-        <div className="flex gap-16 items-center marquee">
-          {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex gap-16 items-center shrink-0">
-              {["Meridian Labs", "Flux Systems", "Beacon AI", "Prism Analytics", "Nova Tech", "Quantum Corp", "Atlas Digital", "Vertex Labs"].map(
-                (company) => (
-                  <span
-                    key={`${setIdx}-${company}`}
-                    className="font-display text-xl md:text-2xl text-foreground/30 whitespace-nowrap hover:text-foreground transition-colors duration-300"
-                  >
-                    {company}
-                  </span>
-                )
-              )}
             </div>
           ))}
         </div>
+
+        {/* Logo grid — row 1 */}
+        <div className="grid grid-cols-3 md:grid-cols-6 border-l border-foreground/10">
+          {LOGOS_ROW1.map((name) => (
+            <div
+              key={name}
+              className="border-b border-r border-foreground/10 h-32 flex items-center justify-center"
+            >
+              <span className="font-sans text-sm text-foreground/50 tracking-wide">
+                {name}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Logo grid — row 2 */}
+        <div className="grid grid-cols-3 md:grid-cols-6 border-l border-foreground/10">
+          {LOGOS_ROW2.map((name) => (
+            <div
+              key={name}
+              className="border-b border-r border-foreground/10 h-32 flex items-center justify-center"
+            >
+              <span className="font-sans text-sm text-foreground/50 tracking-wide">
+                {name}
+              </span>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );

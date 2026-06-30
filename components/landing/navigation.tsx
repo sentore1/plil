@@ -14,7 +14,13 @@ export function Navigation() {
 
   return (
     <header className="fixed z-50 top-0 left-0 right-0">
-      <nav className="bg-background h-9">
+      <nav className="bg-background h-9 relative">
+
+        {/* Vertical dotted lines matching hero grid — at 33.33% and 50% */}
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg">
+          <line x1="33.33%" y1="0" x2="33.33%" y2="100%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+          <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+        </svg>
 
         {/* ── Desktop ──
             4-column grid matching the reference proportions:

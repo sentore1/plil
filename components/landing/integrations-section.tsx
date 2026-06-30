@@ -60,19 +60,18 @@ export function IntegrationsSection() {
       </div>
       
       {/* Full-width marquees outside container */}
-      <div className="w-full mb-6">
-        <div className="flex gap-6 marquee">
+      <div className="w-full mb-1">
+        <div className="flex gap-1 marquee">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
+            <div key={setIndex} className="flex gap-1 shrink-0">
               {integrations.map((integration) => (
                 <div
                   key={`${integration.name}-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
+                  className="shrink-0 w-38 h-36 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group flex items-center justify-center"
                 >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
+                  <div className="text-base font-medium group-hover:translate-x-1 transition-transform">
                     {integration.name}
                   </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
                 </div>
               ))}
             </div>
@@ -82,18 +81,17 @@ export function IntegrationsSection() {
       
       {/* Reverse marquee */}
       <div className="w-full">
-        <div className="flex gap-6 marquee-reverse">
+        <div className="flex gap-1 marquee-reverse">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
+            <div key={setIndex} className="flex gap-1 shrink-0">
               {[...integrations].reverse().map((integration) => (
                 <div
                   key={`${integration.name}-reverse-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
+                  className="shrink-0 w-38 h-36 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group flex items-center justify-center"
                 >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
+                  <div className="text-base font-medium group-hover:translate-x-1 transition-transform">
                     {integration.name}
                   </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
                 </div>
               ))}
             </div>

@@ -174,7 +174,7 @@ function MonitorsVisual() {
     `C40,${h / 2 - 8} 55,${h / 2 + 8} 80,${h / 2} ` +
     `S120,${h / 2 - 10} 140,${h / 2} ` +
     `S185,${h / 2 + 6} 210,${h / 2}`;
-  const spike = `M10,${h / 2} L55,${h / 2} L70,${h / 2 - 42} L85,${h / 2 + 38} L100,${h / 2 - 20} L115,${h / 2 + 14} L130,${h / 2} L210,${h / 2}`;
+  const spike = `M10,${h / 2} L40,${h / 2} L50,${h / 2 - 10} L58,${h / 2 - 48} L68,${h / 2 + 44} L76,${h / 2 - 28} L84,${h / 2 + 18} L92,${h / 2 - 14} L100,${h / 2 + 8} L108,${h / 2 - 6} L116,${h / 2} L210,${h / 2}`;
 
   return (
     <div className="w-full h-full flex items-center justify-center">
@@ -197,11 +197,11 @@ function MonitorsVisual() {
         {/* Scan line */}
         <line x1="10" y1="10" x2="10" y2={h - 10}
           stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.45">
-          <animate attributeName="x1" values="10;210;10" dur="3s" repeatCount="indefinite" />
-          <animate attributeName="x2" values="10;210;10" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="x1" values="10;210;10" dur="8s" repeatCount="indefinite" />
+          <animate attributeName="x2" values="10;210;10" dur="8s" repeatCount="indefinite" />
         </line>
         {/* Alert dot on spike peak */}
-        <circle cx="70" cy={h / 2 - 42} r="4"
+        <circle cx="58" cy={h / 2 - 48} r="4"
           fill="currentColor" fillOpacity="0.8">
           <animate attributeName="r" values="4;7;4" dur="1.4s" repeatCount="indefinite" />
           <animate attributeName="fill-opacity" values="0.8;0.3;0.8" dur="1.4s" repeatCount="indefinite" />

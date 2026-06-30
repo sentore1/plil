@@ -82,40 +82,47 @@ export function InfrastructureSection() {
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
             }`}
           >
-            <div className="border border-foreground/10">
-              {/* Header */}
-              <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
-                <span className="text-sm font-mono text-muted-foreground">Edge Network</span>
-                <span className="flex items-center gap-2 text-xs font-mono text-green-600">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  All operational
-                </span>
-              </div>
+            {/* Header */}
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Edge Network</span>
+              <span className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                All operational
+              </span>
+            </div>
 
-              {/* Locations */}
-              <div>
-                {locations.map((location, index) => (
+            {/* Locations */}
+            <div className="divide-y divide-foreground/5">
+              {locations.map((location, index) => {
+                const maxLatency = 50;
+                const pct = Math.min((parseInt(location.latency) / maxLatency) * 100, 100);
+                const isActive = activeLocation === index;
+                return (
                   <div
                     key={location.city}
-                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex items-center justify-between transition-all duration-300 ${
-                      activeLocation === index ? "bg-foreground/[0.02]" : ""
+                    className={`py-4 flex items-center justify-between gap-4 transition-opacity duration-300 ${
+                      isActive ? "opacity-100" : "opacity-40"
                     }`}
                   >
-                    <div className="flex items-center gap-4">
-                      <span 
-                        className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                          activeLocation === index ? "bg-foreground" : "bg-foreground/20"
-                        }`}
-                      />
-                      <div>
-                        <div className="font-medium">{location.city}</div>
-                        <div className="text-sm text-muted-foreground">{location.region}</div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className={`w-1 h-1 rounded-full flex-shrink-0 transition-colors duration-300 ${isActive ? "bg-foreground" : "bg-foreground/30"}`} />
+                      <div className="min-w-0">
+                        <div className="text-sm font-medium truncate">{location.city}</div>
+                        <div className="text-xs text-muted-foreground">{location.region}</div>
                       </div>
                     </div>
-                    <span className="font-mono text-sm text-muted-foreground">{location.latency}</span>
+                    <div className="flex items-center gap-3 flex-shrink-0">
+                      <div className="w-24 h-px bg-foreground/10 relative overflow-hidden">
+                        <div
+                          className="absolute left-0 top-0 h-full bg-foreground/40 transition-all duration-700"
+                          style={{ width: isActive ? `${pct}%` : "0%" }}
+                        />
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground w-8 text-right">{location.latency}</span>
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>

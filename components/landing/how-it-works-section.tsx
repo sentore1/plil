@@ -8,35 +8,59 @@ const steps = [
     title: "Connect your tools",
     description: "Integrate with your existing stack in minutes. We support 200+ data sources out of the box.",
     code: `import { aplil } from '@aplil/core'
+import { DatabaseSource } from '@aplil/sources'
 
+// Initialize connection
 aplil.connect({
   source: 'your-database',
-  sync: true
+  sync: true,
+  retries: 3,
+  timeout: 5000,
+})
+
+// Verify connection
+aplil.ping().then(() => {
+  console.log('Connected successfully')
 })`,
   },
   {
     number: "II",
     title: "Build your workflow",
     description: "Design powerful automations with our visual builder or write code directly.",
-    code: `aplil.workflow('process', {
+    code: `import { aplil } from '@aplil/core'
+
+// Define workflow
+aplil.workflow('process', {
   trigger: 'event',
   actions: [
     'validate',
-    'transform', 
+    'transform',
     'deliver'
-  ]
+  ],
+  onError: (err) => {
+    aplil.notify({ channel: 'slack', err })
+  },
+  retry: { attempts: 3, delay: 1000 },
 })`,
   },
   {
     number: "III",
     title: "Ship to production",
     description: "Deploy globally with zero configuration. Your app goes live in under 30 seconds.",
-    code: `aplil.deploy({
+    code: `import { aplil } from '@aplil/core'
+
+// Deploy to production
+const deployment = await aplil.deploy({
   target: 'production',
-  regions: 'auto'
+  regions: 'auto',
+  rollback: true,
 })
 
-// Deployed to 12 regions`,
+// Monitor deployment
+console.log(\`Deployed to \${deployment.regions} regions\`)
+console.log(\`Live in \${deployment.duration}ms\`)
+
+// Deployed to 12 regions in 2.3s`,
   },
 ];
 
@@ -124,17 +148,6 @@ export function HowItWorksSection() {
                       {step.description}
                     </p>
                     
-                    {/* Progress indicator */}
-                    {activeStep === index && (
-                      <div className="mt-4 h-px bg-background/20 overflow-hidden">
-                        <div 
-                          className="h-full bg-background w-0"
-                          style={{
-                            animation: 'progress 5s linear forwards'
-                          }}
-                        />
-                      </div>
-                    )}
                   </div>
                 </div>
               </button>
@@ -142,7 +155,7 @@ export function HowItWorksSection() {
           </div>
 
           {/* Code display */}
-          <div className="lg:sticky lg:top-32 self-start">
+          <div className="lg:sticky lg:top-32 self-start -mt-16">
             <div className="border border-background/10 overflow-hidden">
               {/* Window header */}
               <div className="px-6 py-4 border-b border-background/10 flex items-center justify-between">
@@ -155,7 +168,7 @@ export function HowItWorksSection() {
               </div>
 
               {/* Code content */}
-              <div className="p-8 font-mono text-sm min-h-[280px]">
+              <div className="p-8 font-mono text-sm min-h-[420px]">
                 <pre className="text-background/70">
                   {steps[activeStep].code.split('\n').map((line, lineIndex) => (
                     <div 
@@ -195,11 +208,6 @@ export function HowItWorksSection() {
       </div>
 
       <style jsx>{`
-        @keyframes progress {
-          from { width: 0%; }
-          to { width: 100%; }
-        }
-        
         .code-line-reveal {
           opacity: 0;
           transform: translateX(-8px);

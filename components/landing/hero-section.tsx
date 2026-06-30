@@ -19,7 +19,24 @@ export function HeroSection() {
       {/* Nav offset spacer — keeps content below nav */}
       <div style={{ height: "36px" }} />
 
-      {/* Vertical center divider removed */}
+      {/* ══════════════════════════════
+          BACKGROUND GRID LINES
+          Dotted lines forming a layout grid across the hero
+      ══════════════════════════════ */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Vertical line 1 — 33% */}
+        <line x1="33.33%" y1="0" x2="33.33%" y2="100%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+        {/* Vertical line 2 — 50% */}
+        <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+        {/* Horizontal line 1 — 33% */}
+        <line x1="0" y1="33.33%" x2="100%" y2="33.33%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+        {/* Horizontal line 2 — 66% */}
+        <line x1="0" y1="66.66%" x2="100%" y2="66.66%" stroke="#9a9a9a" strokeWidth="1" strokeOpacity="0.25" strokeDasharray="2 2" />
+      </svg>
 
       {/* ══════════════════════════════
           LEFT HALF
@@ -36,7 +53,7 @@ export function HeroSection() {
           }`}
           style={{ 
             left: "0",
-            top: "19%" 
+            top: "27%" 
           }}
         >
           <span className="text-[8.5px] font-mono tracking-[0.16em] text-foreground/35 uppercase leading-[1.2]">
@@ -80,7 +97,7 @@ export function HeroSection() {
         >
           <h1
             className="font-display text-foreground leading-[0.88] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(2.5rem, 6.5vw, 4.5rem)" }}
+            style={{ fontSize: "clamp(2.5rem, 6.5vw, 4.5rem)", fontWeight: 650 }}
           >
             Introduce Of5 
           </h1>
@@ -98,10 +115,10 @@ export function HeroSection() {
             Same vertical position as CREATIVITY (~28% from top),
             right-aligned with padding matching the nav right padding */}
         <div
-          className={`absolute right-8 lg:right-14 transition-opacity duration-700 ${
+          className={`absolute transition-opacity duration-700 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}
-          style={{ top: "22%" }}
+          style={{ top: "26.5%", right: "18px" }}
         >
           <span className="text-[9px] font-mono tracking-[0.18em] text-foreground/40 uppercase">
             SCROLL DOWN
