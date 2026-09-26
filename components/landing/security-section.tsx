@@ -67,6 +67,27 @@ export function SecuritySection() {
   return (
     <section id="security" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
       <div className="w-full px-3 lg:px-4">
+        {/* Top row - Dual titles */}
+        <div className="grid lg:grid-cols-2 gap-12 mb-16 lg:mb-20">
+          {/* Left title - Original style */}
+          <div className={`transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+            <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
+              Trust is
+              <br />
+              <span className="text-muted-foreground">non-negotiable.</span>
+            </h2>
+          </div>
+          
+          {/* Right title - Intore font duplicate */}
+          <div className={`text-right transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}>
+            <h3 className="text-3xl lg:text-5xl font-intore uppercase tracking-tight font-bold">
+              TRUST IS
+              <br />
+              <span className="text-muted-foreground">NON-NEGOTIABLE.</span>
+            </h3>
+          </div>
+        </div>
+        
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
 
           {/* Left: Content */}
@@ -74,9 +95,6 @@ export function SecuritySection() {
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
               Security
             </span>
-            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Trust is<br />non-negotiable.
-            </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
               Enterprise-grade security isn&apos;t optional. It&apos;s built into every layer
               of our platform, from infrastructure to application.

@@ -87,7 +87,7 @@ export function HeroSection() {
         {/* Introduce Of5  heading
             Aligned with logo position in nav (pl-3 = 12px) */}
         <div
-          className={`absolute pl-4 transition-all duration-1000 delay-300 ${
+          className={`absolute pl-4 transition-all duration-700 delay-100 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
           style={{ 
@@ -96,12 +96,23 @@ export function HeroSection() {
           }}
         >
           <h1
-            className="font-display text-foreground leading-[0.88] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(2.5rem, 6.5vw, 4.5rem)", fontWeight: 650 }}
+            className="text-foreground leading-[0.88] tracking-[-0.01em] group transition-all duration-1000 ease-in-out group-hover:text-[clamp(7rem,15vw,13rem)] group-hover:font-normal"
+            style={{ 
+              fontSize: "clamp(2.5rem, 6.5vw, 4.5rem)",
+              fontWeight: 650 
+            }}
           >
-            Introduce Of5 
+            {"Introduce Of5 ".split('').map((char, index) => (
+              <span
+                key={index}
+                className="inline-block font-intore uppercase cursor-pointer transition-all duration-1000 ease-in-out group-hover:font-poppins group-hover:normal-case"
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </span>
+            ))}
           </h1>
         </div>
+
       </div>
 
       {/* ══════════════════════════════

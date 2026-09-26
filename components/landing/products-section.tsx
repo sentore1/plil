@@ -361,11 +361,7 @@ export function ProductsSection() {
     <section ref={sectionRef} className="relative py-24 lg:py-32 border-b border-foreground/10">
       <div className="w-full px-3 lg:px-4">
         {/* Header */}
-        <div className="mb-16 lg:mb-20">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Products
-          </span>
+        <div className="mb-16 lg:mb-20 grid lg:grid-cols-2 gap-12 items-start">
           <h2
             className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -375,6 +371,19 @@ export function ProductsSection() {
             <br />
             <span className="text-muted-foreground">teams actually work.</span>
           </h2>
+          
+          {/* Right side - Intore font duplicate title */}
+          <div
+            className={`transition-all duration-700 delay-200 text-right ${
+              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+            }`}
+          >
+            <h3 className="text-4xl lg:text-6xl font-intore uppercase tracking-tight font-bold">
+              PRODUCTS
+              <br />
+              <span className="text-muted-foreground">SUITE</span>
+            </h3>
+          </div>
         </div>
 
         {/* Cards grid */}

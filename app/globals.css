@@ -43,6 +43,8 @@
   --font-sans: var(--font-instrument), 'Instrument Sans', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
   --font-display: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
+  --font-intore: var(--font-intore), 'Intore Fonta', sans-serif;
+  --font-poppins: var(--font-poppins), 'Poppins', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -96,6 +98,23 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
+  }
+  
+  .font-intore {
+    font-family: var(--font-intore);
+  }
+  
+  .font-poppins {
+    font-family: var(--font-poppins);
+  }
+  
+  .letter-hover-rotate {
+    transition: font-family 300ms ease-in-out;
+  }
+  
+  .letter-hover-rotate:hover {
+    font-family: var(--font-display);
+    text-transform: none;
   }
   
   .text-stroke {

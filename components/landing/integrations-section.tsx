@@ -36,25 +36,49 @@ export function IntegrationsSection() {
   return (
     <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
       <div className="w-full px-3 lg:px-4">
-        {/* Header */}
+        {/* Header - Two Column Layout */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
+          className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-16 lg:mb-24 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Integrations
-            <span className="w-8 h-px bg-foreground/30" />
-          </span>
-          <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Works with everything
-            <br />
-            you already use.
-          </h2>
-          <p className="text-xl text-muted-foreground">
-            200+ pre-built integrations. Connect your entire stack in minutes.
-          </p>
+          {/* Left Column - Text Content */}
+          <div>
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+              <span className="w-8 h-px bg-foreground/30" />
+              Integrations
+            </span>
+            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
+              Works with everything
+              <br />
+              you already use.
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              200+ pre-built integrations. Connect your entire stack in minutes.
+            </p>
+          </div>
+
+          {/* Right Column - Integration Grid Preview */}
+          <div className="relative flex items-center justify-end">
+            <div className="grid grid-cols-3 gap-3 w-full max-w-md">
+              {["Slack", "GitHub", "Stripe", "AWS", "Figma", "Notion"].map((name, i) => (
+                <div
+                  key={name}
+                  className="aspect-square border border-foreground/10 rounded-lg bg-foreground/[0.02] flex items-center justify-center text-sm font-medium text-foreground/50 hover:text-foreground/80 hover:border-foreground/20 transition-all duration-300"
+                  style={{ 
+                    animationDelay: `${i * 0.1}s`,
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+                    transition: `all 0.6s ease ${i * 0.1}s`
+                  }}
+                >
+                  {name}
+                </div>
+              ))}
+            </div>
+            {/* Subtle gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-background/20 pointer-events-none" />
+          </div>
         </div>
 
       </div>

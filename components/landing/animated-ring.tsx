@@ -106,8 +106,8 @@ export function AnimatedRing() {
     }
 
     function loop() {
-      ringAngleRef.current  -= 0.001;
-      colorAngleRef.current -= 0.018;
+      ringAngleRef.current  -= 0.0005;
+      colorAngleRef.current -= 0.009;
       draw(ringAngleRef.current, colorAngleRef.current);
       frameRef.current = requestAnimationFrame(loop);
     }

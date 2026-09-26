@@ -191,7 +191,7 @@ function AIVisual() {
   return (
     <div className="w-full h-full border border-foreground/10 bg-foreground/[0.03] overflow-hidden flex flex-col">
       <div className="flex items-center justify-between px-4 py-3 border-b border-foreground/10 shrink-0">
-        <span className="text-xs font-mono text-muted-foreground">growth_forecast.model</span>
+        <span className="text-xs font-intore uppercase text-muted-foreground">growth_forecast.model</span>
         <span className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
           <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 animate-pulse" />
           AI · running

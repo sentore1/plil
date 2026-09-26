@@ -50,28 +50,28 @@ export function InfrastructureSection() {
               Infrastructure
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Global by
+              Lightning-fast,
               <br />
-              default.
+              everywhere.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Deploy once, run everywhere. Our edge network spans 17 data centers 
-              across 6 continents, delivering sub-50ms latency to 99% of the world.
+              Deploy once, serve globally. Our intelligent edge network powers 17 strategic data centers 
+              across 6 continents, ensuring blazing-fast sub-50ms response times for 99% of users worldwide.
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-8">
               <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">17</div>
-                <div className="text-sm text-muted-foreground">Data centers</div>
+                <div className="text-4xl lg:text-5xl font-display mb-2">17+</div>
+                <div className="text-sm text-muted-foreground">Edge locations</div>
               </div>
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">99.99%</div>
-                <div className="text-sm text-muted-foreground">Uptime SLA</div>
+                <div className="text-sm text-muted-foreground">Guaranteed uptime</div>
               </div>
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">&lt;50ms</div>
-                <div className="text-sm text-muted-foreground">Global latency</div>
+                <div className="text-sm text-muted-foreground">Avg. response time</div>
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ export function InfrastructureSection() {
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Edge Network</span>
+              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Live Status</span>
               <span className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                 All operational

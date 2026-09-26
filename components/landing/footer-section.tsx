@@ -46,10 +46,9 @@ export function FooterSection() {
             <div className="md:w-64 shrink-0">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-comfortaa)' }}>aplil</span>
-                <span className="text-xs text-muted-foreground font-mono">TM</span>
               </a>
 
-              <p className="text-xs text-muted-foreground leading-relaxed max-w-xs" style={{ fontFamily: 'var(--font-comfortaa)' }}>
+              <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xs font-intore uppercase font-bold">
                 The platform for teams who ship. Build, deploy, and scale with unprecedented velocity.
               </p>
             </div>
@@ -105,9 +104,12 @@ export function FooterSection() {
             2025 aplil. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
+          <div className="flex items-center gap-4">
+            <p className="text-sm font-intore uppercase font-bold text-muted-foreground">
+              2025 aplil. All rights reserved.
+            </p>
+            <span className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span className="w-2 h-2 rounded-full bg-muted-foreground" />
               All systems operational
             </span>
           </div>
