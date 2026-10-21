@@ -1,40 +1,48 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const footerLinks = {
   Product: [
-    { name: "Features", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Integrations", href: "#integrations" },
+    { name: "Features", href: "/#features" },
+    { name: "How it works", href: "/#how-it-works" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Integrations", href: "/integrations" },
   ],
   Developers: [
-    { name: "Documentation", href: "#developers" },
-    { name: "API Reference", href: "#" },
-    { name: "SDK", href: "#developers" },
-    { name: "Status", href: "#" },
+    { name: "Documentation", href: "/documentation" },
+    { name: "API Reference", href: "/api-reference" },
+    { name: "SDK", href: "/sdk" },
+    { name: "Status", href: "/status" },
   ],
   Company: [
-    { name: "About", href: "#" },
-    { name: "Blog", href: "#" },
-    { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Contact", href: "#" },
+    { name: "About", href: "/about" },
+    { name: "Careers", href: "/careers", badge: "Hiring" },
+    { name: "Contact", href: "/contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "#" },
-    { name: "Terms", href: "#" },
-    { name: "Security", href: "#security" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Terms", href: "/terms" },
+    { name: "Security", href: "/#security" },
   ],
 };
 
 const socialLinks = [
-  { name: "Twitter", href: "#" },
-  { name: "GitHub", href: "#" },
   { name: "LinkedIn", href: "#" },
 ];
 
 export function FooterSection() {
+  const pathname = usePathname();
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // If it's a hash link and we're not on the homepage
+    if (href.startsWith('/#') && pathname !== '/') {
+      e.preventDefault();
+      window.location.href = href;
+    }
+  };
+
   return (
     <footer className="relative border-t border-foreground/10">
       
@@ -44,7 +52,7 @@ export function FooterSection() {
           <div className="flex flex-col md:flex-row justify-between gap-12">
             {/* Brand Column */}
             <div className="md:w-64 shrink-0">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
+              <a href="/" className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-comfortaa)' }}>aplil</span>
               </a>
 
@@ -65,6 +73,7 @@ export function FooterSection() {
                         <li key={link.name}>
                           <a
                             href={link.href}
+                            onClick={(e) => handleLinkClick(e, link.href)}
                             className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
                           >
                             {link.name}

@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { AnimatedDualOrbit } from "./animated-dual-orbit";
+import { BookingModal } from "./booking-modal";
+import { WaitlistModal } from "./waitlist-modal";
 
 export function CtaSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [waitlistModalOpen, setWaitlistModalOpen] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -31,7 +35,7 @@ export function CtaSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="cta" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
       <div className="w-full px-3 lg:px-4">
         <div
           className={`relative transition-all duration-1000 ${
@@ -66,16 +70,18 @@ export function CtaSection() {
                   <Button
                     size="sm"
                     className="bg-foreground hover:bg-foreground/90 text-background px-6 h-9 text-sm rounded-full group"
+                    onClick={() => setWaitlistModalOpen(true)}
                   >
-                    Start building free
+                    Join the waitlist
                     <ArrowRight className="w-3.5 h-3.5 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
                     className="h-9 px-6 text-sm rounded-full border-foreground/20 hover:bg-foreground/5"
+                    onClick={() => setBookingModalOpen(true)}
                   >
-                    Talk to sales
+                    Book an appointment
                   </Button>
                 </div>
 
@@ -94,6 +100,18 @@ export function CtaSection() {
 
         </div>
       </div>
+
+      {/* Booking Modal */}
+      <BookingModal 
+        open={bookingModalOpen} 
+        onOpenChange={setBookingModalOpen}
+      />
+
+      {/* Waitlist Modal */}
+      <WaitlistModal 
+        open={waitlistModalOpen} 
+        onOpenChange={setWaitlistModalOpen}
+      />
     </section>
   );
 }

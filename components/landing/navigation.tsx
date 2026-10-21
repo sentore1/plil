@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "ABILITIES", href: "#abilities" },
+  { name: "ABILITIES", href: "#features" },
   { name: "HOW IT WORKS", href: "#how-it-works" },
-  { name: "STAY CONNECTED", href: "#stay-connected" },
+  { name: "STAY CONNECTED", href: "#cta" },
 ];
 
 export function Navigation() {
@@ -52,7 +52,7 @@ export function Navigation() {
           {/* Col 2 — ABILITIES */}
           <div className="flex items-center px-8 h-full">
             <a
-              href="#abilities"
+              href="#features"
               className="text-[9px] font-mono tracking-[0.18em] text-foreground/35 hover:text-foreground/70 transition-colors duration-300"
             >
               ABILITIES
@@ -72,7 +72,7 @@ export function Navigation() {
           {/* Col 4 — STAY CONNECTED, right-aligned */}
           <div className="flex items-center justify-end pr-4 h-full">
             <a
-              href="#stay-connected"
+              href="#cta"
               className="text-[9px] font-mono tracking-[0.18em] text-foreground/35 hover:text-foreground/70 transition-colors duration-300"
             >
               STAY CONNECTED
