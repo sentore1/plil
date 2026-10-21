@@ -46,6 +46,10 @@ export const metadata: Metadata = {
   title: 'aplil - Platform to Create',
   description: 'The creative platform for teams who ship. Build, deploy, and scale with unprecedented velocity.',
   generator: 'v0.app',
+  icons: {
+    icon: '/logo-dark.png',
+    apple: '/logo-dark.png',
+  },
 }
 
 export default function RootLayout({
