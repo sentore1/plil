@@ -7,42 +7,42 @@ const TESTIMONIALS = [
   {
     num: "01",
     quote:
-      "aplil has been an exceptional partner, bringing speed, quality, and technical excellence to every deployment. It's the first platform our team actually enjoys working with.",
+      "aplil has been an exceptional partner, bringing speed, foresight, and technical excellence to every prediction. It's the first AI our team actually enjoys working with.",
     author: "ANTON BONER",
     role: "CO-FOUNDER OF SCREENLOOP",
   },
   {
     num: "02",
     quote:
-      "aplil led the development of our new infrastructure, updating all our pipelines and migrating from legacy systems. The team was fantastic at working through different stages of feedback, capturing all our requirements from engineering, product, and ops.",
+      "aplil led the development of our new predictive models, updating all pipelines and migrating from legacy systems. The team was fantastic at working through different stages of feedback, capturing all our requirements from engineering, product, and ops.",
     author: "SHAY POWERDY",
     role: "DIRECTOR OF MARKETING, LAYER",
   },
   {
     num: "03",
     quote:
-      "Beyond just delivering great developer tooling, they were true collaborators who took the time to understand our community and mission. The end result perfectly captures our spirit — technical yet approachable.",
+      "Beyond just delivering great predictive AI, they were true collaborators who took the time to understand our community and mission. The end result perfectly captures our spirit — advanced yet approachable.",
     author: "QINGYUN WU",
     role: "FOUNDER OF AG2 (FORMERLY AUTOGEN)",
   },
   {
     num: "04",
     quote:
-      "Switching to aplil cut our release cycle in half. The observability tools alone saved us weeks of debugging time. It's infrastructure that finally gets out of the way.",
+      "Switching to aplil cut our response time in half. The predictive tools alone saved us weeks of guessing time. It's AI that finally gets out of the way.",
     author: "PRIYA NALLAN",
     role: "VP ENGINEERING, DOCONOMY",
   },
   {
     num: "05",
     quote:
-      "The DX is unreal. Our engineers stopped complaining about deploys overnight. aplil just works, and when something needs attention, the tooling surfaces it immediately.",
+      "The UX is unreal. Our analysts stopped guessing about outcomes overnight. aplil just works, and when something needs attention, the AI surfaces it immediately.",
     author: "MARCO FERREIRA",
     role: "CTO, BRAINBASE",
   },
   {
     num: "06",
     quote:
-      "We evaluated five platforms before choosing aplil. None of the others came close on reliability or support. Within a month we'd migrated our entire stack with zero incidents.",
+      "We evaluated five AI platforms before choosing aplil. None of them came close on foresight or support. Within a month we'd migrated our entire stack with zero incidents.",
     author: "SARAH OKAFOR",
     role: "HEAD OF PLATFORM, NPC LABS",
   },

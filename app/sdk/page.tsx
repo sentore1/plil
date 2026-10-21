@@ -79,7 +79,7 @@ export default function SDKPage() {
                 <span className="text-muted-foreground">your favorite languages</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Type-safe, well-documented SDKs to integrate aplil into your workflow.
+                Type-safe, well-documented SDKs to integrate aplil into your predictions.
               </p>
             </div>
           </div>

@@ -6,7 +6,7 @@ const services = [
   { name: "Dashboard", status: "operational", uptime: "100%" },
   { name: "Documentation", status: "operational", uptime: "99.9%" },
   { name: "CDN", status: "operational", uptime: "100%" },
-  { name: "Deployments", status: "operational", uptime: "99.9%" },
+  { name: "Predictions", status: "operational", uptime: "99.9%" },
   { name: "Build System", status: "operational", uptime: "99.8%" },
 ];
 

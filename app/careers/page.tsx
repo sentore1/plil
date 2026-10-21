@@ -70,12 +70,12 @@ export default function CareersPage() {
                 </span>
               </div>
               <h1 className="text-5xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                Build the future
+                Predict the future
                 <br />
                 <span className="text-muted-foreground">with us</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Join a team of passionate builders creating the platform for teams who ship.
+                Join a team of passionate builders creating the AI for teams who foresee.
               </p>
             </div>
           </div>
@@ -92,15 +92,14 @@ export default function CareersPage() {
                 <div>
                   <h3 className="text-2xl font-intore uppercase mb-4 tracking-tight">IMPACT</h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
-                    Work on products used by thousands of teams worldwide. Every line of code 
-                    you write has real impact on how teams build and ship software.
+                    Work on AI used by thousands of teams worldwide. Every line of prediction you write has real impact on how teams foresee and act ahead.
                   </p>
                 </div>
                 <div>
                   <h3 className="text-2xl font-intore uppercase mb-4 tracking-tight">GROWTH</h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
                     Learn from the best. We invest heavily in your growth with mentorship, 
-                    learning budgets, and opportunities to work on cutting-edge technologies.
+                    learning budgets, and opportunities to work on cutting-edge predictions.
                   </p>
                 </div>
                 <div>

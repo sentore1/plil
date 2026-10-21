@@ -7,7 +7,7 @@ const cards = [
     id: "models",
     title: "Use the best model for every task",
     description:
-      "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, xAI, and more — switched automatically to match the task at hand.",
+      "Choose between every cutting-edge model from aplil's own growing suite, and more — switched automatically to match the task at hand.",
     link: "Explore models",
     visual: "models",
   },
@@ -15,7 +15,7 @@ const cards = [
     id: "codebase",
     title: "Complete codebase understanding",
     description:
-      "aplil learns how your entire stack works, no matter the scale or complexity — so every suggestion is grounded in your actual code.",
+      "aplil learns how your entire stack works, no matter the scale or complexity — so every prediction is grounded in your actual code.",
     link: "Learn about indexing",
     visual: "codebase",
   },

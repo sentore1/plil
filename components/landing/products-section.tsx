@@ -7,7 +7,7 @@ const products = [
     id: "core",
     title: "aplil Core™",
     description:
-      "The aplil Core facilitates the flow of data, communication, and execution across your stack, helping teams deliver higher quality work at unprecedented speed and scale.",
+      "The aplil Core facilitates the flow of signals, prediction, and foresight across your stack, helping teams act ahead of time at unprecedented speed and scale.",
     link: "#",
     visual: "core",
     comingSoon: false,
@@ -16,7 +16,7 @@ const products = [
     id: "agent",
     title: "Agent",
     description:
-      "End-to-end execution of complex workflows. The Agent plans, executes, reviews and delivers, so you can focus on the decisions that require your judgment.",
+      "End-to-end prediction of complex events. The Agent forecasts, warns, reviews and delivers, so you can focus on the decisions that require your judgment.",
     link: "#",
     visual: "agent",
     comingSoon: false,
@@ -367,9 +367,9 @@ export function ProductsSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Built for the way
+            Built for what&apos;s next
             <br />
-            <span className="text-muted-foreground">teams actually work.</span>
+            <span className="text-muted-foreground">the world foresees.</span>
           </h2>
           
           {/* Right side - Intore font duplicate title */}

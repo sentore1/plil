@@ -7,8 +7,8 @@ const categories = [
     description: "Quick start guides and installation instructions",
     articles: [
       { title: "Introduction to aplil", time: "5 min read" },
-      { title: "Create your first project", time: "10 min read" },
-      { title: "Deploy your first app", time: "8 min read" },
+      { title: "Create your first model", time: "10 min read" },
+      { title: "Predict your first event", time: "8 min read" },
       { title: "Environment setup", time: "12 min read" },
     ],
   },
@@ -16,8 +16,8 @@ const categories = [
     title: "Core Concepts",
     description: "Learn about the fundamental concepts of aplil",
     articles: [
-      { title: "Projects & Organizations", time: "6 min read" },
-      { title: "Deployments & Previews", time: "8 min read" },
+      { title: "Models & Organizations", time: "6 min read" },
+      { title: "Predictions & Previews", time: "8 min read" },
       { title: "Environment Variables", time: "5 min read" },
       { title: "Build Configuration", time: "10 min read" },
     ],
@@ -29,7 +29,7 @@ const categories = [
       { title: "Building a REST API", time: "20 min read" },
       { title: "Setting up CI/CD", time: "15 min read" },
       { title: "Custom domains & SSL", time: "10 min read" },
-      { title: "Monitoring & Analytics", time: "12 min read" },
+      { title: "Monitoring & Prediction", time: "12 min read" },
     ],
   },
   {
@@ -56,8 +56,8 @@ const popularDocs = [
     category: "REFERENCE",
   },
   {
-    title: "Deployment Best Practices",
-    description: "Learn how to optimize your deployments",
+    title: "Prediction Best Practices",
+    description: "Learn how to optimize your predictions",
     category: "GUIDES",
   },
 ];
@@ -75,9 +75,9 @@ export default function DocumentationPage() {
                 Documentation
               </span>
               <h1 className="text-5xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                Everything you need
+                Everything you foresee
                 <br />
-                <span className="text-muted-foreground">to build with aplil</span>
+                <span className="text-muted-foreground">to predict with aplil</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-12">
                 Comprehensive guides, tutorials, and API references to help you get the most out of aplil.

@@ -110,7 +110,7 @@ export default function IntegrationsPage() {
                 you already use
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12">
-                200+ pre-built integrations. Connect your entire stack in minutes.
+                200+ pre-built integrations. Connect your entire world in minutes.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

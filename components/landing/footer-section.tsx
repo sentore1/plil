@@ -57,7 +57,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xs font-intore uppercase font-bold">
-                The platform for teams who ship. Build, deploy, and scale with unprecedented velocity.
+                The AI for teams who foresee. Predict, anticipate, and act with unprecedented velocity.
               </p>
             </div>
 

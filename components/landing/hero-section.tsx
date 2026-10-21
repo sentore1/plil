@@ -57,10 +57,10 @@ export function HeroSection() {
           }}
         >
           <span className="text-[8.5px] font-mono tracking-[0.16em] text-foreground/35 uppercase leading-[1.2]">
-            CREATIVITY
+            FORESIGHT
           </span>
           <span className="text-[8.5px] font-mono tracking-[0.16em] text-foreground/35 uppercase leading-[1.2]">
-            POWERED BY CODE
+            POWERED BY AFRICA
           </span>
         </div>
 
@@ -102,7 +102,7 @@ export function HeroSection() {
               fontWeight: 650 
             }}
           >
-            {"Introduce Of5 ".split('').map((char, index) => (
+            {"Introducing O ".split('').map((char, index) => (
               <span
                 key={index}
                 className="inline-block font-intore uppercase cursor-pointer transition-all duration-1000 ease-in-out group-hover:font-poppins group-hover:normal-case"
@@ -145,9 +145,9 @@ export function HeroSection() {
           style={{ bottom: "clamp(32px, 4vh, 40px)", left: "24%", right: "4%" }}
         >
           <p className="text-[20px] lg:text-[22px] text-foreground/60 leading-[1.35] font-medium">
-            Aplil redefines design workflows, empowering you to scale creative, protect
-            what matters, and launch faster—unlocking your{" "}
-            <span style={{ color: "#1a0a00" }} className="font-bold">revenue potential.</span>
+            Aplil predicts what comes next, empowering you to anticipate events, act
+            decisively, and stay ahead delivering{" "}
+            <span style={{ color: "#1a0a00" }} className="font-bold"> African technology to the world.</span>
           </p>
         </div>
       </div>

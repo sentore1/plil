@@ -264,12 +264,12 @@ export default function APIReferencePage() {
                 API Reference
               </span>
               <h1 className="text-5xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                Build with our
+                Predict with our
                 <br />
                 <span className="text-muted-foreground">REST API</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Complete API documentation for the aplil platform.
+                Complete API documentation for the aplil prediction.
               </p>
             </div>
           </div>

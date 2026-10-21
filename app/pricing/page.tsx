@@ -8,12 +8,12 @@ const plans = [
     period: "forever",
     description: "Perfect for getting started and side projects",
     features: [
-      "Up to 3 projects",
+      "Up to 3 models",
       "100GB bandwidth/month",
-      "Basic analytics",
+      "Basic predictions",
       "Community support",
       "SSL certificates",
-      "Automatic deployments",
+      "Automatic predictions",
     ],
     cta: "Start for free",
     popular: false,
@@ -24,15 +24,15 @@ const plans = [
     period: "per month",
     description: "For professional developers and growing teams",
     features: [
-      "Unlimited projects",
+      "Unlimited models",
       "1TB bandwidth/month",
-      "Advanced analytics",
+      "Advanced predictions",
       "Priority support",
       "Team collaboration (up to 5)",
       "Custom domains",
       "Password protection",
       "Edge functions",
-      "Preview deployments",
+      "Preview predictions",
     ],
     cta: "Start free trial",
     popular: true,
@@ -92,10 +92,10 @@ export default function PricingPage() {
               <h1 className="text-5xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
                 Simple pricing,
                 <br />
-                <span className="text-muted-foreground">powerful platform</span>
+                <span className="text-muted-foreground">powerful foresight</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Start free, scale as you grow. No hidden fees or surprises.
+                Start free, foresee as you grow. No hidden fees or surprises.
               </p>
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function PricingPage() {
                 All plans include
               </h2>
               <p className="text-xl text-muted-foreground">
-                Essential features to build and ship faster
+                Essential features to predict and act faster
               </p>
             </div>
             <div className="max-w-6xl mx-auto">
@@ -178,7 +178,7 @@ export default function PricingPage() {
                   "Automatic HTTPS",
                   "Git integration",
                   "Instant rollbacks",
-                  "Preview deployments",
+                  "Preview predictions",
                   "Environment variables",
                   "Build optimizations",
                   "CDN & edge network",

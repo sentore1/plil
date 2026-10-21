@@ -63,7 +63,7 @@ const metrics = [
     value: 2847392,
     suffix: "",
     prefix: "",
-    label: "API requests today",
+    label: "Predictions made today",
     description: "Across all regions",
     trend: +12.4,
     bars: [40, 55, 45, 60, 52, 70, 65, 80, 72, 90, 85, 100],
@@ -136,7 +136,7 @@ export function MetricsSection() {
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              Performance you
+              Foresight you
               <br />
               can measure.
             </h2>

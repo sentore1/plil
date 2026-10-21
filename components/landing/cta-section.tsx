@@ -56,14 +56,14 @@ export function CtaSection() {
               {/* Left content */}
               <div className="flex-1">
                 <h2 className="text-4xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                  Ready to build
+                  Ready to predict
                   <br />
-                  something great?
+                  what&apos;s next?
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Join thousands of teams shipping faster with aplil. 
-                  Start free, scale infinitely.
+                  Join thousands of teams predicting ahead with aplil. 
+                  Start free, foresee infinitely.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-3">

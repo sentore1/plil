@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     number: "I",
-    title: "Connect your tools",
-    description: "Integrate with your existing stack in minutes. We support 200+ data sources out of the box.",
+    title: "Sense your world",
+    description: "Connect with your data streams in minutes. We support 200+ signal sources out of the box.",
     code: `import { aplil } from '@aplil/core'
 import { DatabaseSource } from '@aplil/sources'
 
@@ -25,8 +25,8 @@ aplil.ping().then(() => {
   },
   {
     number: "II",
-    title: "Build your workflow",
-    description: "Design powerful automations with our visual builder or write code directly.",
+    title: "Train your foresight",
+    description: "Shape powerful predictions with our visual builder or write code directly.",
     code: `import { aplil } from '@aplil/core'
 
 // Define workflow
@@ -45,8 +45,8 @@ aplil.workflow('process', {
   },
   {
     number: "III",
-    title: "Ship to production",
-    description: "Deploy globally with zero configuration. Your app goes live in under 30 seconds.",
+    title: "Act before impact",
+    description: "Predict globally with zero configuration. Your foresight goes live in under 30 seconds.",
     code: `import { aplil } from '@aplil/core'
 
 // Deploy to production

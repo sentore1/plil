@@ -34,15 +34,15 @@ const contactMethods = [
 
 const offices = [
   {
-    city: "San Francisco",
-    address: "123 Market Street, Suite 400",
-    region: "San Francisco, CA 94103",
+    city: "Kigali",
+    address: "KN 4 Avenue, Suite 400",
+    region: "Kigali, Rwanda",
     type: "Headquarters",
   },
   {
-    city: "New York",
-    address: "456 Broadway, Floor 12",
-    region: "New York, NY 10013",
+    city: "Lagos",
+    address: "Victoria Island, Floor 12",
+    region: "Lagos, Nigeria",
     type: "Office",
   },
 ];

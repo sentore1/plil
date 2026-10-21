@@ -17,7 +17,7 @@ const sections = [
       "• Account Information: Username, password, and profile data",
       "• Usage Data: Information about how you use our services, including API calls, deployments, and feature usage",
       "• Technical Data: IP address, browser type, device information, and operating system",
-      "• Project Data: Source code, configuration files, and deployment artifacts you choose to store on our platform",
+      "• Project Data: Source code, configuration files, and prediction artifacts you choose to store on our platform",
     ],
   },
   {

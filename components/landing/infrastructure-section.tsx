@@ -55,7 +55,7 @@ export function InfrastructureSection() {
               everywhere.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Deploy once, serve globally. Our intelligent edge network powers 17 strategic data centers 
+              Predict once, serve globally. Our intelligent edge network powers 17 strategic data centers 
               across 6 continents, ensuring blazing-fast sub-50ms response times for 99% of users worldwide.
             </p>
 

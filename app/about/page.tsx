@@ -14,13 +14,13 @@ export default function AboutPage() {
                 About Us
               </span>
               <h1 className="text-5xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                Building the future
+                Predicting the future
                 <br />
-                <span className="text-muted-foreground">of development</span>
+                <span className="text-muted-foreground">of intelligence</span>
               </h1>
               <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                We're on a mission to empower teams to ship faster, build better, 
-                and scale effortlessly with the modern development platform.
+                We're on a mission to empower teams to predict faster, foresee better, 
+                and act effortlessly with advanced African AI technology.
               </p>
             </div>
           </div>
@@ -37,17 +37,17 @@ export default function AboutPage() {
                   </h2>
                   <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                     <p>
-                      aplil was founded in 2024 by a team of developers who were frustrated 
-                      with the complexity of modern development workflows.
+                      aplil was founded in 2024 by a team of African visionaries who were frustrated 
+                      with the limits of human foresight.
                     </p>
                     <p>
-                      We believed there had to be a better way—a platform that combined 
-                      powerful features with simplicity, speed with reliability, and 
+                      We believed there had to be a better way—an AI that combined 
+                      powerful prediction with simplicity, foresight with reliability, and 
                       innovation with stability.
                     </p>
                     <p>
-                      Today, thousands of teams around the world use aplil to build, 
-                      deploy, and scale their applications with unprecedented velocity.
+                      Today, thousands of teams around the world use aplil to predict, 
+                      anticipate, and act on events with unprecedented velocity.
                     </p>
                   </div>
                 </div>
@@ -73,10 +73,10 @@ export default function AboutPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-display mb-4">Ship Fast</h3>
+                  <h3 className="text-xl font-display mb-4">Predict Fast</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Speed is everything. We build tools that help teams move from idea 
-                    to production in minutes, not days.
+                    Speed is everything. We build AI that helps teams move from guess 
+                    to foresight in minutes, not days.
                   </p>
                 </div>
                 <div className="border border-foreground/10 p-8 bg-background">
@@ -97,10 +97,10 @@ export default function AboutPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-display mb-4">Developer Experience</h3>
+                  <h3 className="text-xl font-display mb-4">Foresight Experience</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Great tools should feel invisible. We obsess over every detail 
-                    of the developer experience.
+                    Great AI should feel invisible. We obsess over every detail 
+                    of the prediction experience.
                   </p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
                 Join us on our mission
               </h2>
               <p className="text-xl text-background/70 mb-12 max-w-2xl mx-auto">
-                We're always looking for talented people to help us build the future.
+                We're always looking for talented people to help us predict the future.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a

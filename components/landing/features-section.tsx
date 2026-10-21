@@ -5,20 +5,20 @@ import { useEffect, useRef, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "Instant Deployment",
-    description: "Push to production in seconds. Our edge network ensures your applications load instantly, anywhere in the world.",
+    title: "Instant Foresight",
+    description: "See what happens next in seconds. Our predictive AI surfaces what matters instantly, anywhere in the world.",
     visual: "deploy",
   },
   {
     number: "02",
-    title: "AI-Native Workflows",
-    description: "Build intelligent applications with built-in AI capabilities. From inference to training, everything scales automatically.",
+    title: "Predictive Intelligence",
+    description: "Anticipate outcomes with native predictive AI. From foresight to action, everything just adapts automatically.",
     visual: "ai",
   },
   {
     number: "03",
-    title: "Real-time Collaboration",
-    description: "Work together seamlessly. Live preview, instant feedback, and version control that actually makes sense.",
+    title: "Proactive Alerts",
+    description: "Stay ahead of change. Live signals, instant warnings, and early detection that makes sense.",
     visual: "collab",
   },
   {
@@ -443,7 +443,7 @@ export function FeaturesSection() {
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">Capabilities</span>
           <h2 className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${isVisible?"opacity-100 translate-y-0":"opacity-0 translate-y-4"}`}>
-            Everything you need.
+            Everything you foresee.
             <br />
             <span className="text-muted-foreground">Nothing you don&apos;t.</span>
           </h2>
