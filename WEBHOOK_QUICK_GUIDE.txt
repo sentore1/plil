@@ -1,0 +1,60 @@
+╔════════════════════════════════════════════════════════════════╗
+║          WEBHOOK AUTO-DEPLOYMENT - QUICK SETUP                 ║
+║          (EASIER THAN GITHUB ACTIONS!)                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ WEBHOOK SERVER IS ALREADY RUNNING ON YOUR SERVER!
+
+📍 ONLY 1 STEP NEEDED:
+
+┌────────────────────────────────────────────────────────────────┐
+│ STEP 1: Add GitHub Webhook (2 minutes)                        │
+└────────────────────────────────────────────────────────────────┘
+
+1. Go to: https://github.com/sentore1/plil/settings/hooks
+
+2. Click "Add webhook"
+
+3. Fill in:
+
+   Payload URL: http://84.247.178.165:3005/deploy
+   Content type: application/json
+   Secret: (leave empty)
+   Events: Just the push event
+   Active: ✓ checked
+
+4. Click "Add webhook"
+
+┌────────────────────────────────────────────────────────────────┐
+│ DONE! That's it!                                               │
+└────────────────────────────────────────────────────────────────┘
+
+🧪 TEST IT:
+
+   git add .
+   git commit -m "Test webhook"
+   git push origin main
+
+🌐 CHECK:
+   - GitHub webhook: green ✅ checkmark
+   - Your site: https://aplil.com updates automatically!
+
+═══════════════════════════════════════════════════════════════════
+
+HOW IT WORKS:
+
+   You push → GitHub sends webhook → Server deploys → Site updates!
+
+═══════════════════════════════════════════════════════════════════
+
+COMPARISON:
+
+   Method          | Setup Time | Secrets Needed | Difficulty
+   ───────────────────────────────────────────────────────────────
+   WEBHOOK         | 2 minutes  | 0              | ⭐ Easy
+   GitHub Actions  | 10 minutes | 3 secrets      | ⭐⭐ Medium
+
+═══════════════════════════════════════════════════════════════════
+
+📖 FULL GUIDE: See WEBHOOK_SETUP.md
+
